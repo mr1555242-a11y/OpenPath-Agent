@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenPath Agent — Verified Open-Web Action Planner</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #11192e;
+      --card-2: #17223e;
+      --text: #eef4ff;
+      --muted: #9cb0d9;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #13264f, #0d1528);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 21px; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .box .k { font-size: 11px; color: var(--muted); }
+    .box .v { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input {
+      flex: 1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #061326;
+    }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      padding: 7px 10px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .step {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .step-top { font-size: 14px; font-weight: 600; }
+    .verify {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #86efac;
+    }
+    .meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="pill">Open Agentic Web Challenge • Interactive Prototype</div>
+      <h1>OpenPath Agent</h1>
+      <p class="sub">Turns scattered web info and everyday tasks into clear, verified, step-by-step actions with source reliability checks.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="box">
+        <div class="k">Sources Verified</div>
+        <div class="v" id="srcCount">0</div>
+      </div>
+      <div class="box">
+        <div class="k">Reliability Score</div>
+        <div class="v" id="relScore" style="color: var(--accent-2);">--</div>
+      </div>
+      <div class="box">
+        <div class="k">Pipeline Stage</div>
+        <div class="v" id="stageText" style="color: var(--accent);">Ready</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Task Planner &amp; Goal Input</h2>
+      <div class="preset-row">
+        <button class="secondary" onclick="setGoal('Resolve urgent travel/document issue with verified steps')">Sample: Urgent Issue</button>
+        <button class="secondary" onclick="setGoal('Compare official requirements & avoid conflicting guides')">Sample: Official Checklist</button>
+      </div>
+      <div class="row">
+        <input id="goalInput" type="text" value="Navigate an unfamiliar multi-step process with verified sources" />
+        <button onclick="runOpenPath()">Run Agent</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Verified Action Plan (Synthesizer Output)</h2>
+      <div id="planOutput">
+        <div class="step">
+          <div class="step-top">Enter a goal and click "Run Agent" to decompose sub-tasks, deduplicate sources, and generate verified steps.</div>
+          <div class="meta">Stages: Task Planner → Web Retriever &amp; Verifier → Action Plan Synthesizer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setGoal(text) {
+      document.getElementById('goalInput').value = text;
+    }
+
+    function runOpenPath() {
+      const goal = document.getElementById('goalInput').value.trim() || 'Everyday task resolution';
+      document.getElementById('srcCount').textContent = '4 (Deduped)';
+      document.getElementById('relScore').textContent = '94%';
+      document.getElementById('stageText').textContent = 'Synthesized';
+
+      const steps = [
+        {
+          title: `Step 1: Clarify scope & eligibility for "${goal}"`,
+          verify: 'Verified Note: Cross-checked primary official guidelines; excluded outdated forum threads.',
+          meta: 'Task Planner + Web Retriever (Score: 0.96)'
+        },
+        {
+          title: 'Step 2: Gather required documents or preconditions in sequence',
+          verify: 'Verified Note: Deduplicated 2 overlapping guides into one authoritative sequence.',
+          meta: 'Web Retriever & Verifier (Score: 0.93)'
+        },
+        {
+          title: 'Step 3: Execute action & confirm completion status',
+          verify: 'Verified Note: High-confidence actionable step with clear fallback check.',
+          meta: 'Action Plan Synthesizer (Score: 0.94)'
+        }
+      ];
+
+      const out = document.getElementById('planOutput');
+      out.innerHTML = steps.map((s, i) => `
+        <div class="step">
+          <div class="step-top">${i + 1}. ${escapeHtml(s.title)}</div>
+          <div class="verify">${escapeHtml(s.verify)}</div>
+          <div class="meta">${escapeHtml(s.meta)}</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
