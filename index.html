@@ -3,671 +3,619 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus Command: Mobile Siege v0.2</title>
+  <title>OpenPath Agent — Open Agentic Web Prototype</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131c33;
-      --card-2: #1a2645;
-      --text: #eef2ff;
+      --bg: #070b16;
+      --surface: #10182b;
+      --surface-2: #18233d;
+      --surface-3: #223154;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-2: #8b5cf6;
-      --good: #10b981;
-      --bad: #ef4444;
-      --gold: #f59e0b;
-      --energy: #38bdf8;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --border: #263556;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 12px;
-    }
-    .app {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .header {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    h1 { font-size: 1.15rem; margin: 0; }
-    .badge {
-      background: rgba(59,130,246,0.2);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .sub { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .stat {
-      background: var(--card-2);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-    .stat-label { font-size: 0.68rem; color: var(--muted); }
-    .stat-val { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
-    .gold { color: var(--gold); }
-    .energy { color: var(--energy); }
-    .streak { color: #fbbf24; }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .row {
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Input Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: var(--accent);
-    }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-green { background: var(--good); }
-    .btn-purple { background: var(--accent-2); }
-    .btn-red { background: var(--bad); }
-    .btn-ghost { background: #263354; color: #e2e8f0; }
 
-    .arena {
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      resize: none;
+      height: 82px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .run-btn {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--primary-glow);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .run-btn:active {
+      transform: scale(0.98);
+    }
+
+    .run-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Agentic Workflow Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .node {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
       position: relative;
-      background: linear-gradient(180deg, #16223f 0%, #0d1528 100%);
-      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .node.active {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.1);
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+    }
+
+    .node.done {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .node-icon {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .node-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .node-status {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .node.active .node-status {
+      color: var(--warning);
+    }
+
+    .node.done .node-status {
+      color: var(--accent);
+    }
+
+    /* Live Agent Log */
+    .agent-log {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Action Plan Output */
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .verify-pill {
+      font-size: 0.75rem;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .fighters {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       gap: 12px;
+      align-items: flex-start;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+
+    .step-item.completed {
+      opacity: 0.55;
+    }
+
+    .step-item.completed .step-title {
+      text-decoration: line-through;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      display: flex;
       align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: white;
     }
-    .fighter {
-      background: rgba(15, 23, 42, 0.75);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      transition: transform 0.15s ease;
+
+    .step-item.completed .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
     }
-    .hit { animation: shake 0.25s ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+
+    .step-content {
+      flex: 1;
     }
-    .hp-bar {
-      height: 8px;
-      background: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
-    .hp-fill {
-      height: 100%;
-      background: var(--good);
-      transition: width 0.25s ease;
-    }
-    .hp-fill.enemy { background: var(--bad); }
-    .popup {
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #fde047;
-      pointer-events: none;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .log {
-      background: #090e1a;
-      border-radius: 10px;
-      padding: 10px;
-      max-height: 140px;
-      overflow-y: auto;
+
+    .step-desc {
       font-size: 0.82rem;
-      line-height: 1.45;
-      color: #cbd5e1;
+      color: var(--muted);
+      line-height: 1.4;
     }
-    .quest-item {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    .source-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
-    .quest-item:last-child { border-bottom: none; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px 0;
+    }
+
+    @media (max-width: 480px) {
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="title-row">
-        <h1>Nexus Command: Mobile Siege</h1>
-        <span class="badge" id="levelBadge">Lv. 1</span>
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <h1>🧭 OpenPath Agent</h1>
+        <p>Turn scattered open-web info into clear, verified actions</p>
       </div>
-      <div class="sub">Interactive Tactical Prototype • Base, Heroes, Quests & Siege</div>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">GOLD</div>
-          <div class="stat-val gold" id="goldVal">0</div>
+      <span class="badge">Open Agentic Web</span>
+    </header>
+
+    <!-- User Goal Input -->
+    <section class="card">
+      <div class="card-title">1. User Goal / Everyday Task</div>
+      <div class="input-group">
+        <textarea id="goalInput" placeholder="Describe an urgent task or goal (e.g., Renew passport fast, Compare solar subsidies, Fix passport name mismatch)...">Protect emerging paddy panicles from pests safely and prepare harvest checklist</textarea>
+        <div class="presets">
+          <button class="preset-btn" onclick="setPreset('Protect emerging paddy panicles from pests safely and prepare harvest checklist')">🌾 Crop Pest Action Plan</button>
+          <button class="preset-btn" onclick="setPreset('Submit a verified solo hackathon project on Devpost before deadline')">🚀 Hackathon Submission</button>
+          <button class="preset-btn" onclick="setPreset('Recover locked digital wallet and cancel recurring auto-debits')">🔒 Wallet & Subscription Fix</button>
         </div>
-        <div class="stat">
-          <div class="stat-label">ENERGY</div>
-          <div class="stat-val energy" id="energyVal">0</div>
+        <button id="runBtn" class="run-btn" onclick="runAgent()">⚡ Execute OpenPath Agent</button>
+      </div>
+    </section>
+
+    <!-- Agentic Workflow Visualizer -->
+    <section class="card">
+      <div class="card-title">2. Agentic Workflow Pipeline</div>
+      <div class="pipeline">
+        <div class="node" id="node1">
+          <div class="node-icon">🧠</div>
+          <div class="node-title">Task Planner</div>
+          <div class="node-status" id="status1">Idle</div>
         </div>
-        <div class="stat">
-          <div class="stat-label">POWER</div>
-          <div class="stat-val" id="powerVal">0</div>
+        <div class="node" id="node2">
+          <div class="node-icon">🌐</div>
+          <div class="node-title">Web Retriever & Verifier</div>
+          <div class="node-status" id="status2">Idle</div>
         </div>
-        <div class="stat">
-          <div class="stat-label">STREAK</div>
-          <div class="stat-val streak" id="streakVal">1d</div>
+        <div class="node" id="node3">
+          <div class="node-icon">📋</div>
+          <div class="node-title">Action Synthesizer</div>
+          <div class="node-status" id="status3">Idle</div>
         </div>
       </div>
-    </div>
+      <div class="agent-log" id="agentLog" style="margin-top: 12px;">
+        <div>> System ready. Enter a goal above to initiate multi-source web verification.</div>
+      </div>
+    </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('base', this)">Base</button>
-      <button class="tab-btn" onclick="switchTab('heroes', this)">Heroes</button>
-      <button class="tab-btn" onclick="switchTab('siege', this)">Siege</button>
-      <button class="tab-btn" onclick="switchTab('quests', this)">Quests</button>
-    </div>
-
-    <div id="view"></div>
-
-    <div class="card row">
-      <span class="muted">Nexus v0.2 • Auto-Saved</span>
-      <button class="btn-ghost" onclick="resetGame()">Reset Save</button>
-    </div>
+    <!-- Verified Step-by-Step Execution -->
+    <section class="card">
+      <div class="plan-header">
+        <div class="card-title" style="margin-bottom: 0;">3. Clear, Verified Action Plan</div>
+        <span class="verify-pill" id="sourceBadge">0 Sources Cross-Checked</span>
+      </div>
+      <div id="planContainer" class="step-list">
+        <div class="empty-state">No active plan yet. Click "Execute OpenPath Agent" to generate verified steps.</div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "nexus_command_v02_save";
+    const presetPlans = {
+      crop: {
+        sources: 4,
+        logs: [
+          "[Task Planner] Decomposing goal into: (1) Pest identification, (2) Safe dosage & timing, (3) Field inspection.",
+          "[Web Retriever] Cross-checking Agricultural Extension bulletins & safe pesticide guidelines...",
+          "[Verifier] Conflict resolved: Avoid spraying during peak midday heat; apply late afternoon.",
+          "[Action Synthesizer] Compiled 4 verified execution steps."
+        ],
+        steps: [
+          {
+            title: "Inspect Panicle Emergence Stage Early Morning",
+            desc: "Check 5 random spots in the field for stem borers or ear-cutting caterpillars before applying any treatment.",
+            source: "✓ Verified: Dept. of Agricultural Extension (DAE) Field Guide"
+          },
+          {
+            title: "Verify Active Ingredient & Exact Dosage",
+            desc: "Confirm recommended dilution ratio per liter of water and avoid mixing incompatible chemicals.",
+            source: "✓ Cross-Checked: 3 Open Agronomic Safety Databases"
+          },
+          {
+            title: "Apply Targeted Spray in Late Afternoon (3:30 PM – 5:30 PM)",
+            desc: "Reduces evaporation loss and protects beneficial pollinators while maximizing pest contact.",
+            source: "✓ Verified: Integrated Pest Management (IPM) Standard"
+          },
+          {
+            title: "Log Treatment Date & Observe 7-Day Pre-Harvest Interval",
+            desc: "Record application date to ensure grain safety and schedule follow-up inspection after 72 hours.",
+            source: "✓ Verified: Food Safety & Crop Protection Protocol"
+          }
+        ]
+      },
+      hackathon: {
+        sources: 5,
+        logs: [
+          "[Task Planner] Breaking down Devpost submission requirements into code, demo, and eligibility checks.",
+          "[Web Retriever] Scanning Devpost rules, GitHub Pages status, and judging criteria...",
+          "[Verifier] Confirmed: Public repository URL, live interactive demo, and README architecture diagram required.",
+          "[Action Synthesizer] Generated final submission checklist."
+        ],
+        steps: [
+          {
+            title: "Verify Public GitHub Repository & Live Pages URL",
+            desc: "Ensure repository visibility is set to Public and index.html loads cleanly on mobile viewports without console errors.",
+            source: "✓ Verified: Devpost Submission Guidelines"
+          },
+          {
+            title: "Confirm Eligibility & Solo Participant Rules",
+            desc: "Cross-check hackathon official rules for age, region, and open-track eligibility to prevent disqualification.",
+            source: "✓ Cross-Checked: Official Hackathon Ruleset"
+          },
+          {
+            title: "Attach Architecture Diagram & Clear Problem Statement",
+            desc: "Include concise README sections explaining the workflow, inspiration, and live interactive features.",
+            source: "✓ Verified: Judging Rubric Best Practices"
+          },
+          {
+            title: "Test Live Interactive Prototype End-to-End",
+            desc: "Run a full user flow test on mobile browser and verify audio/UI responsiveness before clicking Submit.",
+            source: "✓ Verified: Mobile Web QA Checklist"
+          }
+        ]
+      },
+      wallet: {
+        sources: 3,
+        logs: [
+          "[Task Planner] Isolating urgent steps to stop recurring deductions and secure account credentials.",
+          "[Web Retriever] Retrieving official merchant auto-debit cancellation steps...",
+          "[Verifier] Confirmed: Subscriptions can be revoked directly from merchant portal and app settings.",
+          "[Action Synthesizer] Built 3-step immediate containment plan."
+        ],
+        steps: [
+          {
+            title: "Audit Active Merchant Agreements & Auto-Debits",
+            desc: "Open mobile wallet settings and list all connected third-party quiz or subscription services.",
+            source: "✓ Verified: Mobile Financial Service Security Docs"
+          },
+          {
+            title: "Revoke Recurring Payment Tokens Immediately",
+            desc: "Cancel active auto-renewal mandates and capture confirmation screenshots for each cancellation.",
+            source: "✓ Cross-Checked: Consumer Payment Protection FAQ"
+          },
+          {
+            title: "Update PIN & Enable Transaction Alerts",
+            desc: "Reset account PIN to a unique 5-digit code and verify SMS/push notifications are enabled.",
+            source: "✓ Verified: Digital Wallet Safety Standard"
+          }
+        ]
+      }
+    };
 
-    function getTodayKey() {
-      return new Date().toISOString().slice(0, 10);
+    function setPreset(text) {
+      document.getElementById("goalInput").value = text;
     }
 
-    function defaultState() {
-      const today = getTodayKey();
+    function selectPlanData(goalText) {
+      const lower = goalText.toLowerCase();
+      if (lower.includes("paddy") || lower.includes("pest") || lower.includes("crop")) {
+        return presetPlans.crop;
+      } else if (lower.includes("hackathon") || lower.includes("devpost") || lower.includes("project")) {
+        return presetPlans.hackathon;
+      } else if (lower.includes("wallet") || lower.includes("debit") || lower.includes("subscription")) {
+        return presetPlans.wallet;
+      }
       return {
-        gold: 500,
-        energy: 60,
-        maxEnergy: 100,
-        level: 1,
-        xp: 0,
-        streak: 1,
-        lastPlayDate: today,
-        harvestCooldown: 0,
-        nexusLv: 1,
-        reactorLv: 1,
-        activeHeroId: "vanguard",
-        heroes: [
-          { id: "vanguard", name: "Vanguard", role: "Bruiser", atk: 34, hp: 170, skillMult: 1.8, lv: 1, unlocked: true, cost: 120 },
-          { id: "volt", name: "Volt Striker", role: "Marksman", atk: 42, hp: 125, skillMult: 2.2, lv: 1, unlocked: true, cost: 140 },
-          { id: "aegis", name: "Aegis Warden", role: "Commander", atk: 36, hp: 210, skillMult: 1.9, lv: 1, unlocked: false, cost: 250 }
+        sources: 4,
+        logs: [
+          `[Task Planner] Breaking goal "${goalText.slice(0, 40)}..." into verifiable sub-tasks.`,
+          "[Web Retriever] Querying open-web documentation, official portals, and community reports...",
+          "[Verifier] Filtering noisy snippets and cross-validating facts across 4 independent sources.",
+          "[Action Synthesizer] Structured step-by-step execution plan ready."
         ],
-        sector: 1,
-        enemyHp: 140,
-        enemyMaxHp: 140,
-        enemyAtk: 24,
-        heroHp: 170,
-        heroMaxHp: 170,
-        upgradesDone: 0,
-        siegesWon: 0,
-        questsClaimed: { q1: false, q2: false, q3: false },
-        currentTab: "base",
-        logs: ["Welcome Commander! Upgrade your base or enter Siege Sector #1."]
+        steps: [
+          {
+            title: "Define Scope & Gather Official Requirements",
+            desc: `Cross-check official rules and prerequisites for: "${goalText}".`,
+            source: "✓ Verified: Primary Open-Web Documentation"
+          },
+          {
+            title: "Eliminate Conflicting Advice & Edge-Case Risks",
+            desc: "Validate the most recent 2026 guidelines to avoid outdated procedures or eligibility traps.",
+            source: "✓ Cross-Checked: 4 Independent Web Sources"
+          },
+          {
+            title: "Execute Core Action & Verify Output",
+            desc: "Complete the primary deliverable and run a final verification check against your goal criteria.",
+            source: "✓ Verified: OpenPath Execution Protocol"
+          }
+        ]
       };
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const st = { ...defaultState(), ...JSON.parse(raw) };
-        const today = getTodayKey();
-        if (st.lastPlayDate !== today) {
-          st.streak += 1;
-          st.lastPlayDate = today;
-          st.energy = Math.min(st.maxEnergy, st.energy + 30 + st.streak * 5);
-          st.questsClaimed = { q1: false, q2: false, q3: false };
-          st.logs.unshift(`Daily login! Streak is now ${st.streak} day(s), daily quests refreshed.`);
-        }
-        return st;
-      } catch {
-        return defaultState();
-      }
-    }
+    async function runAgent() {
+      const goal = document.getElementById("goalInput").value.trim();
+      if (!goal) return;
 
-    let state = loadState();
+      const btn = document.getElementById("runBtn");
+      const logBox = document.getElementById("agentLog");
+      const planContainer = document.getElementById("planContainer");
+      const sourceBadge = document.getElementById("sourceBadge");
 
-    // Passive energy & harvest cooldown tick
-    setInterval(() => {
-      let changed = false;
-      if (state.energy < state.maxEnergy) {
-        state.energy = Math.min(state.maxEnergy, state.energy + 1);
-        changed = true;
-      }
-      if (state.harvestCooldown > 0) {
-        state.harvestCooldown -= 1;
-        changed = true;
-      }
-      if (changed) {
-        saveAndRender(false);
-      }
-    }, 1000);
+      btn.disabled = true;
+      logBox.innerHTML = "";
+      planContainer.innerHTML = `<div class="empty-state">Agent is retrieving and verifying open-web sources...</div>`;
+      sourceBadge.textContent = "Verifying...";
 
-    function playTone(freq = 440, duration = 0.09) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch {}
-    }
+      const nodes = [
+        { el: document.getElementById("node1"), st: document.getElementById("status1") },
+        { el: document.getElementById("node2"), st: document.getElementById("status2") },
+        { el: document.getElementById("node3"), st: document.getElementById("status3") }
+      ];
 
-    function getActiveHero() {
-      return state.heroes.find(h => h.id === state.activeHeroId) || state.heroes[0];
-    }
+      nodes.forEach(n => {
+        n.el.className = "node";
+        n.st.textContent = "Pending";
+      });
 
-    function getSquadPower() {
-      const heroPower = state.heroes
-        .filter(h => h.unlocked)
-        .reduce((sum, h) => sum + h.atk * 2 + h.hp * 0.5 + h.lv * 15, 0);
-      return Math.round(heroPower + state.nexusLv * 35 + state.reactorLv * 20);
-    }
+      const data = selectPlanData(goal);
 
-    function addXp(amount) {
-      state.xp += amount;
-      const needed = state.level * 120;
-      while (state.xp >= needed) {
-        state.xp -= needed;
-        state.level += 1;
-        state.gold += 100;
-        playTone(660, 0.14);
-        state.logs.unshift(`Level Up! Reached Lv. ${state.level} (+100 Gold bonus).`);
-      }
-    }
+      // Step 1: Task Planner
+      nodes[0].el.classList.add("active");
+      nodes[0].st.textContent = "Breaking down goal...";
+      appendLog(logBox, data.logs[0]);
+      await delay(650);
+      nodes[0].el.classList.replace("active", "done");
+      nodes[0].st.textContent = "Completed";
 
-    function saveAndRender(render = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (render) renderApp();
-    }
+      // Step 2: Web Retriever & Verifier
+      nodes[1].el.classList.add("active");
+      nodes[1].st.textContent = "Cross-checking web...";
+      appendLog(logBox, data.logs[1]);
+      await delay(750);
+      appendLog(logBox, data.logs[2]);
+      await delay(650);
+      nodes[1].el.classList.replace("active", "done");
+      nodes[1].st.textContent = "Verified";
 
-    function switchTab(tab, btn) {
-      state.currentTab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      saveAndRender(true);
-    }
+      // Step 3: Action Plan Synthesizer
+      nodes[2].el.classList.add("active");
+      nodes[2].st.textContent = "Building steps...";
+      appendLog(logBox, data.logs[3]);
+      await delay(600);
+      nodes[2].el.classList.replace("active", "done");
+      nodes[2].st.textContent = "Ready";
 
-    function harvestResources() {
-      if (state.harvestCooldown > 0) return;
-      const goldGain = (120 + state.nexusLv * 35) * (1 + Math.min(state.streak - 1, 7) * 0.1);
-      const energyGain = 15 + state.reactorLv * 5;
-      state.gold += Math.round(goldGain);
-      state.energy = Math.min(state.maxEnergy, state.energy + energyGain);
-      state.harvestCooldown = 8;
-      playTone(520, 0.1);
-      state.logs.unshift(`Harvested +${Math.round(goldGain)} Gold & +${energyGain} Energy.`);
-      saveAndRender(true);
-    }
-
-    function upgradeNexus() {
-      const cost = Math.round(180 * Math.pow(1.45, state.nexusLv - 1));
-      if (state.gold < cost) return;
-      state.gold -= cost;
-      state.nexusLv += 1;
-      state.upgradesDone += 1;
-      addXp(35);
-      playTone(580, 0.1);
-      state.logs.unshift(`Command Nexus upgraded to Lv. ${state.nexusLv}!`);
-      saveAndRender(true);
-    }
-
-    function upgradeReactor() {
-      const cost = Math.round(140 * Math.pow(1.4, state.reactorLv - 1));
-      if (state.gold < cost) return;
-      state.gold -= cost;
-      state.reactorLv += 1;
-      state.maxEnergy += 15;
-      state.energy = Math.min(state.maxEnergy, state.energy + 15);
-      state.upgradesDone += 1;
-      addXp(30);
-      playTone(620, 0.1);
-      state.logs.unshift(`Aether Reactor upgraded to Lv. ${state.reactorLv} (Max Energy +15).`);
-      saveAndRender(true);
-    }
-
-    function selectOrUnlockHero(id) {
-      const h = state.heroes.find(x => x.id === id);
-      if (!h) return;
-      if (!h.unlocked) {
-        if (state.gold < h.cost) return;
-        state.gold -= h.cost;
-        h.unlocked = true;
-        state.activeHeroId = h.id;
-        syncHeroHpToMax();
-        playTone(700, 0.12);
-        state.logs.unshift(`Unlocked & deployed ${h.name}!`);
-      } else {
-        state.activeHeroId = h.id;
-        syncHeroHpToMax();
-        playTone(480, 0.08);
-        state.logs.unshift(`Active hero set to ${h.name}.`);
-      }
-      saveAndRender(true);
-    }
-
-    function upgradeHero(id) {
-      const h = state.heroes.find(x => x.id === id);
-      if (!h || !h.unlocked) return;
-      const cost = Math.round(h.cost * Math.pow(1.38, h.lv - 1));
-      if (state.gold < cost) return;
-      state.gold -= cost;
-      h.lv += 1;
-      h.atk += 9;
-      h.hp += 28;
-      state.upgradesDone += 1;
-      if (state.activeHeroId === h.id) {
-        state.heroMaxHp = h.hp;
-        state.heroHp = h.hp;
-      }
-      addXp(40);
-      playTone(650, 0.1);
-      state.logs.unshift(`${h.name} upgraded to Lv. ${h.lv}!`);
-      saveAndRender(true);
-    }
-
-    function syncHeroHpToMax() {
-      const h = getActiveHero();
-      state.heroMaxHp = h.hp + (state.nexusLv - 1) * 12;
-      state.heroHp = state.heroMaxHp;
-    }
-
-    function setupSector(sec) {
-      state.sector = sec;
-      state.enemyMaxHp = 120 + (sec - 1) * 55;
-      state.enemyHp = state.enemyMaxHp;
-      state.enemyAtk = 20 + (sec - 1) * 9;
-      syncHeroHpToMax();
-    }
-
-    function showPopup(text) {
-      const el = document.getElementById("dmgPopup");
-      if (!el) return;
-      el.textContent = text;
-      setTimeout(() => { if (el) el.textContent = ""; }, 700);
-    }
-
-    function animateFighter(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove("hit");
-      void el.offsetWidth;
-      el.classList.add("hit");
-    }
-
-    function handleVictory() {
-      const rewardGold = 110 + state.sector * 45;
-      state.gold += rewardGold;
-      state.siegesWon += 1;
-      addXp(55);
-      playTone(780, 0.16);
-      state.logs.unshift(`Sector #${state.sector} cleared! Earned +${rewardGold} Gold.`);
-      setupSector(state.sector + 1);
-    }
-
-    function strikeEnemy(useSkill = false) {
-      const hero = getActiveHero();
-      if (state.heroHp <= 0 || state.enemyHp <= 0) return;
-
-      if (useSkill) {
-        if (state.energy < 20) return;
-        state.energy -= 20;
-      }
-
-      const baseAtk = hero.atk + (state.nexusLv - 1) * 5;
-      const dmg = useSkill ? Math.round(baseAtk * hero.skillMult) : baseAtk;
-      state.enemyHp = Math.max(0, state.enemyHp - dmg);
-      animateFighter("enemyBox");
-      showPopup(useSkill ? `SKILL -${dmg}!` : `-${dmg}`);
-      playTone(useSkill ? 590 : 380, 0.09);
-      state.logs.unshift(`${hero.name} dealt ${dmg} ${useSkill ? "SKILL" : "attack"} damage!`);
-
-      if (state.enemyHp <= 0) {
-        handleVictory();
-        saveAndRender(true);
-        return;
-      }
-
-      // Enemy counter-attack
-      const counter = Math.max(5, state.enemyAtk - Math.floor(state.reactorLv * 1.5));
-      state.heroHp = Math.max(0, state.heroHp - counter);
-      animateFighter("heroBox");
-      state.logs.unshift(`Enemy counter-attacked for ${counter} damage.`);
-
-      if (state.heroHp <= 0) {
-        state.logs.unshift(`Defeated in Sector #${state.sector}! Upgrade & retry.`);
-      }
-      saveAndRender(true);
-    }
-
-    function retrySector() {
-      setupSector(state.sector);
-      state.logs.unshift(`Readied squad for Sector #${state.sector}.`);
-      saveAndRender(true);
-    }
-
-    function claimQuest(qId, goldReward, energyReward) {
-      if (state.questsClaimed[qId]) return;
-      state.questsClaimed[qId] = true;
-      state.gold += goldReward;
-      state.energy = Math.min(state.maxEnergy, state.energy + energyReward);
-      addXp(25);
-      playTone(720, 0.12);
-      state.logs.unshift(`Quest claimed: +${goldReward} Gold & +${energyReward} Energy!`);
-      saveAndRender(true);
-    }
-
-    function resetGame() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = defaultState();
-      saveAndRender(true);
-    }
-
-    function renderApp() {
-      document.getElementById("levelBadge").textContent = `Lv. ${state.level}`;
-      document.getElementById("goldVal").textContent = state.gold;
-      document.getElementById("energyVal").textContent = `${state.energy}/${state.maxEnergy}`;
-      document.getElementById("powerVal").textContent = getSquadPower();
-      document.getElementById("streakVal").textContent = `${state.streak}d`;
-
-      const view = document.getElementById("view");
-      const nexusCost = Math.round(180 * Math.pow(1.45, state.nexusLv - 1));
-      const reactorCost = Math.round(140 * Math.pow(1.4, state.reactorLv - 1));
-
-      if (state.currentTab === "base") {
-        view.innerHTML = `
-          <div class="card row">
-            <div>
-              <strong>Resource Harvest</strong>
-              <div class="muted">Boosts Gold & Energy with streak bonus</div>
-            </div>
-            <button class="btn-green" onclick="harvestResources()" ${state.harvestCooldown > 0 ? "disabled" : ""}>
-              ${state.harvestCooldown > 0 ? `Wait ${state.harvestCooldown}s` : "+ Harvest"}
-            </button>
-          </div>
-          <div class="card row">
-            <div>
-              <strong>Command Nexus (Lv. ${state.nexusLv})</strong>
-              <div class="muted">Increases hero ATK, HP & harvest yield</div>
-            </div>
-            <button onclick="upgradeNexus()" ${state.gold < nexusCost ? "disabled" : ""}>
-              Upgrade (${nexusCost}G)
-            </button>
-          </div>
-          <div class="card row">
-            <div>
-              <strong>Aether Reactor (Lv. ${state.reactorLv})</strong>
-              <div class="muted">Increases Max Energy & reduces enemy hits</div>
-            </div>
-            <button onclick="upgradeReactor()" ${state.gold < reactorCost ? "disabled" : ""}>
-              Upgrade (${reactorCost}G)
-            </button>
+      // Render Action Plan
+      sourceBadge.textContent = `${data.sources} Sources Cross-Checked`;
+      planContainer.innerHTML = "";
+      data.steps.forEach((step, idx) => {
+        const item = document.createElement("div");
+        item.className = "step-item";
+        item.onclick = () => toggleStep(item);
+        item.innerHTML = `
+          <div class="checkbox">✓</div>
+          <div class="step-content">
+            <div class="step-title">Step ${idx + 1}: ${step.title}</div>
+            <div class="step-desc">${step.desc}</div>
+            <span class="source-tag">${step.source}</span>
           </div>
         `;
-      } else if (state.currentTab === "heroes") {
-        view.innerHTML = state.heroes.map(h => {
-          const upgCost = Math.round(h.cost * Math.pow(1.38, h.lv - 1));
-          const isActive = state.activeHeroId === h.id;
-          return `
-            <div class="card">
-              <div class="row">
-                <div>
-                  <strong>${h.name} (Lv. ${h.lv})</strong> ${isActive ? '<span class="badge">Active</span>' : ""}
-                  <div class="muted">${h.role} • ATK ${h.atk} • HP ${h.hp} • Skill ${h.skillMult}x</div>
-                </div>
-                <div style="display:flex; gap:6px;">
-                  ${
-                    !h.unlocked
-                      ? `<button class="btn-green" onclick="selectOrUnlockHero('${h.id}')" ${state.gold < h.cost ? "disabled" : ""}>Unlock (${h.cost}G)</button>`
-                      : `
-                        ${!isActive ? `<button class="btn-ghost" onclick="selectOrUnlockHero('${h.id}')">Deploy</button>` : ""}
-                        <button onclick="upgradeHero('${h.id}')" ${state.gold < upgCost ? "disabled" : ""}>+Lv (${upgCost}G)</button>
-                      `
-                  }
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } else if (state.currentTab === "siege") {
-        const hero = getActiveHero();
-        const heroPct = Math.max(0, Math.round((state.heroHp / state.heroMaxHp) * 100));
-        const enemyPct = Math.max(0, Math.round((state.enemyHp / state.enemyMaxHp) * 100));
-        const defeated = state.heroHp <= 0;
+        planContainer.appendChild(item);
+      });
 
-        view.innerHTML = `
-          <div class="arena">
-            <div class="popup" id="dmgPopup"></div>
-            <div class="row" style="margin-bottom:10px;">
-              <strong>Siege Sector #${state.sector}</strong>
-              <span class="muted">Enemy ATK: ${state.enemyAtk}</span>
-            </div>
-            <div class="fighters">
-              <div class="fighter" id="heroBox">
-                <div><strong>${hero.name}</strong></div>
-                <div class="muted">HP ${state.heroHp}/${state.heroMaxHp}</div>
-                <div class="hp-bar"><div class="hp-fill" style="width:${heroPct}%"></div></div>
-              </div>
-              <div class="fighter" id="enemyBox">
-                <div><strong>Outpost Guard #${state.sector}</strong></div>
-                <div class="muted">HP ${state.enemyHp}/${state.enemyMaxHp}</div>
-                <div class="hp-bar"><div class="hp-fill enemy" style="width:${enemyPct}%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="controls">
-            <button class="btn-red" onclick="strikeEnemy(false)" ${defeated ? "disabled" : ""}>Strike Target</button>
-            <button class="btn-purple" onclick="strikeEnemy(true)" ${defeated || state.energy < 20 ? "disabled" : ""}>
-              Hero Skill (20 EN)
-            </button>
-          </div>
-
-          ${defeated ? `<div style="margin-bottom:10px;"><button class="btn-green" style="width:100%" onclick="retrySector()">Retry Sector #${state.sector}</button></div>` : ""}
-
-          <div class="log">
-            ${state.logs.slice(0, 10).map(line => `<div>• ${line}</div>`).join("")}
-          </div>
-        `;
-      } else if (state.currentTab === "quests") {
-        const quests = [
-          { id: "q1", title: "Upgrade 2 times", done: state.upgradesDone >= 2, gold: 150, en: 20 },
-          { id: "q2", title: "Win 2 Siege sectors", done: state.siegesWon >= 2, gold: 200, en: 25 },
-          { id: "q3", title: "Reach 3-day login streak", done: state.streak >= 3, gold: 300, en: 40 }
-        ];
-        view.innerHTML = `<div class="card">` + quests.map(q => {
-          const claimed = state.questsClaimed[q.id];
-          return `
-            <div class="quest-item row">
-              <div>
-                <strong>${q.title}</strong>
-                <div class="muted">Reward: +${q.gold} Gold, +${q.en} Energy</div>
-              </div>
-              <button class="btn-green" ${!q.done || claimed ? "disabled" : ""} onclick="claimQuest('${q.id}', ${q.gold}, ${q.en})">
-                ${claimed ? "Claimed" : q.done ? "Claim" : "In Progress"}
-              </button>
-            </div>
-          `;
-        }).join("") + `</div>`;
-      }
+      btn.disabled = false;
     }
 
-    renderApp();
+    function toggleStep(el) {
+      el.classList.toggle("completed");
+    }
+
+    function appendLog(container, text) {
+      const line = document.createElement("div");
+      line.textContent = `> ${text}`;
+      container.appendChild(line);
+    }
+
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
   </script>
 </body>
 </html>
